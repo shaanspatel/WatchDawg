@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Vendored deps (regenerate with pip install)
+.deps/
+
+# Colcon build artifacts
+build/
+install/
+log/
+
+# Runtime logs and artifacts
+logs/
+artifacts/
+
+# Real config contains API keys / phone numbers
+config.yaml

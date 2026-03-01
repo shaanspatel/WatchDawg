@@ -1,0 +1,59 @@
+caregiver_phone: "+1XXXXXXXXXX"
+emergency_contact_phone: "+1XXXXXXXXXX"
+
+serious_timeout_sec: 15
+checkin_enabled: false
+alert_both_when_checkin_disabled: true
+post_approach_alarm_sec: 5.0
+fall_confirm_dwell_sec: 8
+fall_flat_dwell_trigger_sec: 2.0
+max_approach_distance_m: 1.0
+cooldown_sec: 90
+
+tts_provider: "elevenlabs" # elevenlabs | local
+elevenlabs_api_key: ""     # your ElevenLabs API key
+elevenlabs_voice_id: ""    # your ElevenLabs voice ID
+tts_latency_threshold_ms: 3500
+
+privacy_mode: "strict_edge"
+amd_benchmark_enabled: false
+
+sms_provider: "twilio" # mock | twilio
+twilio_account_sid: ""  # your Twilio Account SID
+twilio_auth_token: ""   # your Twilio Auth Token
+twilio_from_phone: ""
+twilio_messaging_service_sid: "" # your Twilio Messaging Service SID
+sms_relay_url: "http://192.168.123.1:8787/alert" # laptop relay for when robot has no internet
+sms_relay_timeout_sec: 5.0
+sms_relay_shared_secret: ""
+sms_relay_preferred: true
+
+robot_backend: "ros2"
+ros_setup_script: "/opt/ros/foxy/setup.bash"
+ros_ws_setup_script: "~/go2_ws/install/setup.bash"
+robot_service_timeout_sec: 8
+approach_linear_speed_mps: 0.30
+approach_duration_sec: 2.0
+go2_speed_level: 1
+go2_enable_continuous_gait: true
+ros2_control_api: "sport_api" # auto | services | sport_api
+approach_max_retries: 2
+approach_settle_sec: 0.8
+ros2_pub_warmup_sec: 1.5
+alsa_device: ""  # set after running: python3 test_audio.py
+speech_relay_host: ""  # laptop IP on robot network, e.g. "192.168.123.2"
+speech_relay_port: 9999
+audioreceiver_tts_fallback_enabled: false # enable only if your PCM prompts are verified
+
+# Live mode settings
+live_camera_index: 2
+live_camera_pipeline: "" # optional GStreamer pipeline (Jetson CSI etc.)
+live_camera_auto_scan: true
+live_camera_scan_max_index: 8
+live_camera_width: 640
+live_camera_height: 480
+live_detection_fps: 5.0
+live_show_preview: false
+live_enable_mic: false
+live_transcript_topics: "/api/vui/response,/api/vui/request"
+live_max_runtime_sec: 0.0
